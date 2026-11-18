@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "toothpick",
+  "version": "0.2.0",
+  "description": "Stockfish eval bar and best-move arrow on your own Lichess and Chess.com analysis boards.",
+  "minimum_chrome_version": "116",
+  "permissions": ["offscreen"],
+  "host_permissions": ["https://lichess.org/*", "https://www.chess.com/*"],
+  "background": { "service_worker": "src/background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://lichess.org/*"],
+      "js": ["src/content.js"],
+      "css": ["src/overlay.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://lichess.org/*"],
+      "js": ["src/inject.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.chess.com/*"],
+      "js": ["src/chesscom.js", "src/content.js"],
+      "css": ["src/overlay.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
